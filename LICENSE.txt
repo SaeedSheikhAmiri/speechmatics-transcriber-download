@@ -1,0 +1,16 @@
+Speechmatics Transcriber — Proprietary Application License
+Copyright © 2026 Saeed SheikhAmiri. All rights reserved.
+
+Permission is granted to download, install and use the proprietary application
+for personal, non-commercial purposes. Commercial use, sale, sublicense,
+redistribution, and incorporation into a commercial product require prior
+written authorization from Saeed SheikhAmiri. No ownership is transferred.
+
+The restrictions in this license apply only to the proprietary application
+components. They do not limit any rights granted by a third-party license,
+including modification, replacement, debugging or reverse engineering to the
+extent required by applicable third-party licenses or applicable law.
+Independent third-party components remain governed by their own licenses.
+
+The software is provided as is, without warranties, to the extent permitted
+by applicable law. Statutory rights are not excluded.
