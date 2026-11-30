@@ -6,9 +6,9 @@ Copyright © 2026 Saeed SheikhAmiri. All rights reserved. Personal, non-commerci
 
 Independent desktop audio/video transcription and SRT subtitle repair. Download the app, not application source code. Bring your own Speechmatics API key.
 
-> **Public release status:** Native macOS and Windows builds passed automated startup checks. Public downloads are pending the third-party license review.
+> **v1.0.0 is available.** Both builds passed automated startup and audio conversion tests. Bundled third-party notices and source information are in the Licenses folder.
 
-[Releases](https://github.com/SaeedSheikhAmiri/speechmatics-transcriber-download/releases)
+[Download macOS Apple Silicon](https://github.com/SaeedSheikhAmiri/speechmatics-transcriber-download/releases/download/v1.0.0/Speechmatics-Transcriber-macos-arm64-v1.0.0.dmg) · [Download Windows x64](https://github.com/SaeedSheikhAmiri/speechmatics-transcriber-download/releases/download/v1.0.0/Speechmatics-Transcriber-windows-x64-v1.0.0.zip) · [Release details and checksums](https://github.com/SaeedSheikhAmiri/speechmatics-transcriber-download/releases/tag/v1.0.0)
 
 ## English
 
