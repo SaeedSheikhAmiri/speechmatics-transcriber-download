@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "transcription": true,
+  "srt_repair": true,
+  "latest_version": "1.1.0",
+  "minimum_version": "1.1.0",
+  "message": ""
+}
