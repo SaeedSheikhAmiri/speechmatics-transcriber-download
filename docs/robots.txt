@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saeedsheikhamiri.github.io/speechmatics-transcriber-download/sitemap.xml
