@@ -2,6 +2,8 @@
 
 **Developed by Saeed SheikhAmiri**
 
+Copyright © 2026 Saeed SheikhAmiri. All rights reserved. Personal, non-commercial use only. Commercial use requires prior written authorization. [Application license](LICENSE.txt). Third-party components retain their own licenses.
+
 Independent desktop audio/video transcription and SRT subtitle repair. Download the app, not application source code. Bring your own Speechmatics API key.
 
 > **Public release status:** Native macOS and Windows builds passed automated startup checks. Public downloads are pending the third-party license review.
