@@ -1,0 +1,71 @@
+name: Manage public application
+on:
+  workflow_dispatch:
+    inputs:
+      enabled:
+        description: Enable public app
+        type: boolean
+        default: true
+      transcription:
+        description: Enable transcription
+        type: boolean
+        default: true
+      srt_repair:
+        description: Enable SRT repair
+        type: boolean
+        default: true
+      latest_version:
+        description: Latest published version
+        required: true
+        default: '1.1.0'
+      minimum_version:
+        description: Minimum supported version
+        required: true
+        default: '1.1.0'
+      message:
+        description: Public plain-text announcement
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: app-control
+  cancel-in-progress: false
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and write policy
+        env:
+          ENABLED: ${{ inputs.enabled }}
+          TRANSCRIPTION: ${{ inputs.transcription }}
+          SRT_REPAIR: ${{ inputs.srt_repair }}
+          LATEST: ${{ inputs.latest_version }}
+          MINIMUM: ${{ inputs.minimum_version }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          def version(s):
+              if not re.fullmatch(r'[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}', s):
+                  raise ValueError('Invalid version')
+              return tuple(map(int, s.split('.')))
+          latest, minimum = os.environ['LATEST'], os.environ['MINIMUM']
+          if version(minimum) > version(latest): raise ValueError('Invalid version range')
+          message = os.environ['MESSAGE']
+          if len(message) > 500: raise ValueError('Message too long')
+          data = dict(schema=1, enabled=os.environ['ENABLED']=='true', transcription=os.environ['TRANSCRIPTION']=='true', srt_repair=os.environ['SRT_REPAIR']=='true', latest_version=latest, minimum_version=minimum, message=message)
+          with open('control.json','w',encoding='utf-8') as f:
+              json.dump(data,f,ensure_ascii=False,indent=2)
+              f.write('\n')
+          PY
+      - name: Save settings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add control.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update public app policy"
+          git push origin HEAD:main
